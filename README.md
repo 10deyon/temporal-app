@@ -50,10 +50,10 @@ Takes an IP address, fetches its location info (city, region, country), and retu
 ├── common/ # Shared utilities
 ├── lib/ # Config files (env, db, etc.)
 ├── modules/ # Core Temporal logic
-│ ├── hello-world/ # Activity implementations
-│ ├── activities/ # Activity implementations
-│ ├── workflows/ # Workflow definitions
-│ └── **test**/ # Tests
+│──├── hello-world/ # Activity implementations
+│──├── activities/ # Activity implementations
+│──├── workflows/ # Workflow definitions
+│──└── **test**/ # Tests
 ├── client.ts # Client bootstrap (starts workflows)
 ├── worker.ts # Worker bootstrap (runs activities + workflows)
 ├── package.json
@@ -62,13 +62,13 @@ Takes an IP address, fetches its location info (city, region, country), and retu
 ### Scripts
 
 In package.json, you can add scripts like:
-{
+```{
 "scripts": {
-"start:worker": "ts-node src/worker.ts",
-"start:client": "ts-node src/client.ts",
-"start:server": "temporal server start-dev",
-}
-}
+  "start:worker": "ts-node src/worker.ts",
+  "start:client": "ts-node src/client.ts",
+  "start:server": "temporal server start-dev",
+  }
+}```
 
 ## Contribute & Support
 
