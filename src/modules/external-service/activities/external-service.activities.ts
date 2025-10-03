@@ -17,6 +17,6 @@ export async function getIP(): Promise<string> {
 export async function getLocationInfo(ip: string): Promise<string> {
   const url = `http://ip-api.com/json/${ip}`;
   const response = await fetch(url);
-  const data: LocationResponse = await response.json() as LocationResponse;
+  const data: LocationResponse = (await response.json()) as LocationResponse;
   return `${data.city}, ${data.regionName}, ${data.country}`;
 }

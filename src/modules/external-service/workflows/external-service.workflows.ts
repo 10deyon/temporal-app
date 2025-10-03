@@ -4,7 +4,7 @@ import * as workflow from '@temporalio/workflow';
 import type * as activities from '../activities/external-service.activities';
 
 // Load Activities and assign the Retry Policy
-const { getIP, getLocationInfo} = workflow.proxyActivities<typeof activities>({
+const { getIP, getLocationInfo } = workflow.proxyActivities<typeof activities>({
   retry: {
     initialInterval: '1 second', // amount of time that must elapse before the first retry occurs.
     maximumInterval: '1 minute', // maximum interval between retries.
@@ -17,19 +17,17 @@ const { getIP, getLocationInfo} = workflow.proxyActivities<typeof activities>({
 // The Temporal Workflow.
 // Just a TypeScript function.
 export async function getAddressFromIP(name: string): Promise<string> {
-
   try {
     const ip = await getIP();
     try {
       const location = await getLocationInfo(ip);
       return `Hello, ${name}. Your IP is ${ip} and your location is ${location}`;
     } catch (e) {
-      console.log(e)
-      throw new workflow.ApplicationFailure("Failed to get location");
+      console.log(e);
+      throw new workflow.ApplicationFailure('Failed to get location');
     }
   } catch (e) {
-    console.log(e)
-    throw new workflow.ApplicationFailure("Failed to get IP");
+    console.log(e);
+    throw new workflow.ApplicationFailure('Failed to get IP');
   }
-
 }

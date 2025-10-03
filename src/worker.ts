@@ -9,7 +9,7 @@ import { CONFIGURATION } from './lib/env.config';
 // (But in your application code it's `@temporalio/client.Connection`.)
 async function createWorker(taskQueue: string, workflowsPath: string, activities: any) {
   return Worker.create({
-    connection: await NativeConnection.connect({ 
+    connection: await NativeConnection.connect({
       address: CONFIGURATION.APP.TEMPORAL_ADDRESS,
       // TLS and gRPC metadata configuration goes here.
     }),
@@ -24,7 +24,11 @@ async function createWorker(taskQueue: string, workflowsPath: string, activities
 async function run() {
   const workers = await Promise.all([
     // Step 2: Register Workflows and Activities with the Worker.
-    createWorker(HELLO_WORLD, './modules/hello-world/workflows/hello-world.workflows.ts', helloWorldActivities.greetActivity),
+    createWorker(
+      HELLO_WORLD,
+      './modules/hello-world/workflows/hello-world.workflows.ts',
+      helloWorldActivities.greetActivity,
+    ),
   ]);
 
   console.log('Workers started...');
@@ -43,7 +47,6 @@ run().catch((err) => {
   console.error(err);
   process.exit(1);
 });
-
 
 // import { NativeConnection, Worker } from '@temporalio/worker';
 // import * as activities from './modules/hello-world/activities';

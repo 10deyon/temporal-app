@@ -4,7 +4,6 @@ import { HELLO_WORLD } from './common/helpers/task-queue-names';
 import { greetWorkflow } from './modules/hello-world';
 import { CONFIGURATION } from './lib/env.config';
 
-
 async function run() {
   // Connect to the default Server location
   const connection = await Connection.connect({ address: CONFIGURATION.APP.TEMPORAL_ADDRESS });
@@ -13,15 +12,13 @@ async function run() {
   //   address: 'foo.bar.tmprl.cloud',
   //   tls: {}
   // }
-  
+
   const client = new Client({
     connection,
     // namespace: 'foo.bar', // connects to 'default' namespace if not specified
   });
 
-  const workflows = [
-    { name: greetWorkflow.name, queue: HELLO_WORLD, args: [], cron: '*/5 * * * *', id: HELLO_WORLD },
-  ];
+  const workflows = [{ name: greetWorkflow.name, queue: HELLO_WORLD, args: [], cron: '*/5 * * * *', id: HELLO_WORLD }];
 
   for (const workflow of workflows) {
     try {

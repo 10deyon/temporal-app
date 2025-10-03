@@ -25,7 +25,7 @@ describe('getAddressFromIP', () => {
       workflowsPath: require.resolve('../workflows'),
       activities: {
         getIP: async (): Promise<string> => '1.1.1.1',
-        getLocationInfo: async (_ip: string): Promise<string> => "Planet Earth"
+        getLocationInfo: async (_ip: string): Promise<string> => 'Planet Earth',
       },
     });
 
@@ -34,8 +34,8 @@ describe('getAddressFromIP', () => {
         args: ['Temporal'],
         workflowId: 'test',
         taskQueue,
-      })
+      }),
     );
-    assert.equal(result, "Hello, Temporal. Your IP is 1.1.1.1 and your location is Planet Earth");
+    assert.equal(result, 'Hello, Temporal. Your IP is 1.1.1.1 and your location is Planet Earth');
   });
 });
