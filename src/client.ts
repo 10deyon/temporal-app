@@ -1,7 +1,7 @@
 import { Connection, Client } from '@temporalio/client';
-import { nanoid } from 'nanoid';
-import { HELLO_WORLD } from './common/helpers/task-queue-names';
+import { HELLO_WORLD, IP_ADDRESS } from './common/helpers/task-queue-names';
 import { greetWorkflow } from './modules/hello-world';
+import { getAddressFromIPWorkflow } from './modules/external-service';
 import { CONFIGURATION } from './lib/env.config';
 
 async function run() {
@@ -18,26 +18,31 @@ async function run() {
     // namespace: 'foo.bar', // connects to 'default' namespace if not specified
   });
 
-  const workflows = [{ name: greetWorkflow.name, queue: HELLO_WORLD, args: [], cron: '*/5 * * * *', id: HELLO_WORLD }];
+  const workflows = [
+    { name: greetWorkflow.name, queue: HELLO_WORLD, args: ['Avoseh Emmanuel'], cron: '*/5 * * * *', id: HELLO_WORLD },
+    { name: getAddressFromIPWorkflow.name, queue: IP_ADDRESS, args: [], cron: '', id: IP_ADDRESS },
+  ];
 
   for (const workflow of workflows) {
     try {
       const handle = await client.workflow.start(workflow.name, {
         taskQueue: workflow.name,
-        args: [],
-        workflowId: workflow.id + nanoid(),
+        args: workflow.args,
+        workflowId: workflow.id,
         cronSchedule: workflow.cron,
-        workflowExecutionTimeout: '1h',
-        workflowTaskTimeout: '10s',
-        retry: {
-          maximumAttempts: 5,
-          initialInterval: '5s',
-          maximumInterval: '1m',
-        },
-        memo: {
-          startedBy: 'system',
-          environment: 'staging',
-        },
+
+        /* other options are here, for example:
+          workflowExecutionTimeout: '1h',
+          workflowTaskTimeout: '10s',
+          retry: {
+            maximumAttempts: 5,
+            initialInterval: '5s',
+            maximumInterval: '1m',
+          },
+          memo: {
+            startedBy: 'system',
+            environment: 'staging',
+        }, */
       });
 
       console.log(`Started workflow ${handle.workflowId}`);
@@ -55,7 +60,7 @@ async function run() {
 }
 
 run().catch((err) => {
-  console.error('Client xtart failed:', err);
+  console.error('Client start failed:', err);
   process.exit(1);
 });
 

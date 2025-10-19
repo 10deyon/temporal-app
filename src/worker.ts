@@ -1,6 +1,7 @@
 import { NativeConnection, Worker } from '@temporalio/worker';
 import * as helloWorldActivities from './modules/hello-world/activities/hello-world.activities';
-import { HELLO_WORLD } from './common/helpers/task-queue-names';
+import * as ipAddressActivities from './modules/external-service/workflows/external-service.workflows';
+import { HELLO_WORLD, IP_ADDRESS } from './common/helpers/task-queue-names';
 import { CONFIGURATION } from './lib/env.config';
 
 // Step 1: Establish a connection with Temporal server.
@@ -28,6 +29,11 @@ async function run() {
       HELLO_WORLD,
       './modules/hello-world/workflows/hello-world.workflows.ts',
       helloWorldActivities.greetActivity,
+    ),
+    createWorker(
+      IP_ADDRESS,
+      './modules/external-service/workflows/external-service.workflows.ts',
+      ipAddressActivities.getAddressFromIPWorkflow,
     ),
   ]);
 

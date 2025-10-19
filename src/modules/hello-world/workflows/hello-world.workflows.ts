@@ -1,9 +1,10 @@
 import { proxyActivities } from '@temporalio/workflow';
 // Only import the activity types
 import type * as activities from '../activities/hello-world.activities';
+import { HELLO_WORLD } from '../../../common/helpers/task-queue-names';
 
 const { greetActivity } = proxyActivities<typeof activities>({
-  taskQueue: 'alerting-queue',
+  taskQueue: HELLO_WORLD,
   startToCloseTimeout: '5m',
   scheduleToCloseTimeout: '10m',
   scheduleToStartTimeout: '30s',
