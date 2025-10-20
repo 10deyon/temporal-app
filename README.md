@@ -50,10 +50,6 @@ Takes an IP address, fetches its location info (city, region, country), and retu
 ├── common/ # Shared utilities
 ├── lib/ # Config files (env, db, etc.)
 ├── modules/ # Core Temporal logic
-│──├── hello-world/ # Activity implementations
-│──├── activities/ # Activity implementations
-│──├── workflows/ # Workflow definitions
-│──└── **test**/ # Tests
 ├── client.ts # Client bootstrap (starts workflows)
 ├── worker.ts # Worker bootstrap (runs activities + workflows)
 ├── package.json
@@ -62,7 +58,6 @@ Takes an IP address, fetches its location info (city, region, country), and retu
 ### Scripts
 
 In package.json, you can add scripts like:
-
 ````{
 "scripts": {
   "start:worker": "ts-node src/worker.ts",
@@ -71,8 +66,14 @@ In package.json, you can add scripts like:
   }
 }```
 
-## Contribute & Support
+with nodemon
+````{
+"scripts": {
+    "start:worker": "nodemon --watch src --ext ts,js --exec ts-node src/worker.ts",
+    "start:client": "nodemon --watch src --ext ts,js --exec ts-node src/client.ts",
+    "start:server": "temporal server start-dev",
+  }
+}```
 
-If you liked this starter, don’t forget to star ⭐ the repo and clap 👏 on Medium where I explained the concepts.
-Pull requests and improvements are always welcome!
-````
+## Contribute & Support
+If you liked this starter, don’t forget to star ⭐ the repo and clap 👏 on Medium where I explained the concepts. Pull requests and improvements are always welcome!
