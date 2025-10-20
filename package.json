@@ -12,8 +12,6 @@
     "workflow": "ts-node src/client.ts",
     "start:worker": "nodemon --watch src --ext ts,js --exec ts-node src/worker.ts",
     "start:client": "nodemon --watch src --ext ts,js --exec ts-node src/client.ts",
-    "starta:worker": "ts-node src/worker.ts",
-    "starta:client": "ts-node src/client.ts",
     "start:server": "temporal server start-dev",
     "start": "npm run start:worker & sleep 5 && npm run start:client",
     "test": "mocha --exit --require ts-node/register --require source-map-support/register src/mocha/*.test.ts"
