@@ -56,9 +56,8 @@ Takes an IP address, fetches its location info (city, region, country), and retu
 └── README.md
 
 ### Scripts
-
 In package.json, you can add scripts like:
-````{
+```{
 "scripts": {
   "start:worker": "ts-node src/worker.ts",
   "start:client": "ts-node src/client.ts",
@@ -67,13 +66,14 @@ In package.json, you can add scripts like:
 }```
 
 with nodemon
-````{
+```{
 "scripts": {
     "start:worker": "nodemon --watch src --ext ts,js --exec ts-node src/worker.ts",
     "start:client": "nodemon --watch src --ext ts,js --exec ts-node src/client.ts",
     "start:server": "temporal server start-dev",
   }
-}```
+}
+```
 
 ## Contribute & Support
 If you liked this starter, don’t forget to star ⭐ the repo and clap 👏 on Medium where I explained the concepts. Pull requests and improvements are always welcome!
